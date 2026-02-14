@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregunta importante 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e8a,#ff9a9e);
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    position:relative;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+#message{
+    display:none;
+    margin-top:20px;
+    font-size:22px;
+    color:#e91e63;
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+    color:#ff2e63;
+    font-size:20px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-600px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>🇲🇦 ¿Estás enamorada de mí? 💘</h1>
+<p>Respira hondo... piensa bien la respuesta 😏</p>
+
+<button id="yes">Sí 😍</button>
+<button id="no">No 🙈</button>
+
+<div id="message">
+Sabía que sí 😎💖<br>
+Oficialmente somos historia de Netflix 🎬✨
+</div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const message = document.getElementById("message");
+
+function moveButton(){
+    no.style.left = Math.random()*300 + "px";
+    no.style.top = Math.random()*200 + "px";
+}
+
+no.addEventListener("mouseover", moveButton);
+no.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+yes.addEventListener("click", () => {
+    message.style.display = "block";
+    yes.style.display = "none";
+    no.style.display = "none";
+    startHearts();
+});
+
+function startHearts(){
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random()*window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
